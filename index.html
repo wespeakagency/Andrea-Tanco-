@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Andrea Tanco — Estrategia de marca personal</title>
+  <meta name="description" content="Propuesta estratégica para construir la marca personal de Andrea Tanco desde pensamiento, contenido editorial y presencia pública." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#111923;
+      --panel-2:#162232;
+      --ink:#f5efe6;
+      --muted:#aeb8c5;
+      --line:rgba(255,255,255,.12);
+      --gold:#d6b36a;
+      --sand:#ead9b7;
+      --blue:#8fc7ff;
+      --green:#8fe3bd;
+      --rose:#e9a6a6;
+      --shadow: 0 24px 80px rgba(0,0,0,.35);
+      --radius:28px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 12% 6%, rgba(214,179,106,.18), transparent 34%),
+        radial-gradient(circle at 82% 18%, rgba(143,199,255,.16), transparent 32%),
+        linear-gradient(180deg,#081018 0%, #0b0f14 42%, #090d12 100%);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .noise:before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.045; z-index:1;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    }
+    .wrap{width:min(var(--max),calc(100% - 40px)); margin-inline:auto; position:relative; z-index:2}
+    .nav{
+      position:sticky; top:0; z-index:20; backdrop-filter:blur(18px);
+      background:rgba(8,16,24,.68); border-bottom:1px solid var(--line);
+    }
+    .nav .wrap{display:flex; align-items:center; justify-content:space-between; min-height:72px; gap:18px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:760; letter-spacing:.02em}
+    .mark{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#6e5528);display:grid;place-items:center;color:#091018;font-weight:900;box-shadow:0 10px 30px rgba(214,179,106,.22)}
+    .links{display:flex; gap:18px; color:var(--muted); font-size:14px}
+    .links a{text-decoration:none}.links a:hover{color:var(--ink)}
+    .btn{
+      border:1px solid rgba(214,179,106,.42); color:#0b0f14; background:linear-gradient(135deg,var(--sand),var(--gold));
+      padding:12px 16px; border-radius:999px; text-decoration:none; font-weight:760; box-shadow:0 14px 38px rgba(214,179,106,.18)
+    }
+    .btn.secondary{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line);box-shadow:none}
+    .hero{padding:92px 0 56px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--sand);border-radius:999px;padding:8px 12px;font-size:13px;margin-bottom:22px}
+    .dot{width:8px;height:8px;border-radius:99px;background:var(--green);box-shadow:0 0 0 6px rgba(143,227,189,.12)}
+    h1{font-size:clamp(44px,7vw,92px);line-height:.94;margin:0;letter-spacing:-.07em;max-width:980px}
+    .lead{font-size:clamp(18px,2vw,24px);color:var(--muted);max-width:780px;margin:26px 0 0}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:end;margin-top:48px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .brief{padding:28px}.brief h2,.section h2{font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.045em;margin:0}.brief p{color:var(--muted)}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+    .metric{background:#101822;padding:22px}.metric b{font-size:28px;color:var(--sand);display:block}.metric span{font-size:13px;color:var(--muted)}
+    .portrait{min-height:440px;position:relative;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:
+      radial-gradient(circle at 50% 16%,rgba(214,179,106,.25),transparent 36%),linear-gradient(160deg,#172333,#0d131b)}
+    .portrait .quote{font-family:Georgia,serif;font-size:32px;line-height:1.08;letter-spacing:-.03em;margin-top:80px}
+    .tagrow{display:flex;flex-wrap:wrap;gap:10px}.tag{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:8px 10px;color:var(--muted);font-size:13px}
+    .section{padding:70px 0}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:26px}.section-head p{max-width:540px;color:var(--muted);margin:0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .pill-card{padding:24px;min-height:230px}.pill-card small{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-weight:800}.pill-card h3{font-size:24px;letter-spacing:-.03em;margin:16px 0 10px}.pill-card p,.pill-card li{color:var(--muted)}
+    .timeline{display:grid;gap:16px}.step{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:24px}.step .when{color:var(--sand);font-weight:800}.step h3{margin:0 0 8px;font-size:24px}.step p{margin:0;color:var(--muted)}
+    .channels{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.channel-list{display:grid;gap:12px}.channel{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04)}.icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(214,179,106,.14);color:var(--sand);font-weight:900;flex:0 0 42px}.channel h4{margin:0 0 3px}.channel p{margin:0;color:var(--muted);font-size:14px}
+    .quote-panel{padding:34px;background:linear-gradient(135deg,rgba(214,179,106,.16),rgba(143,199,255,.08));}.quote-panel h3{font-size:32px;line-height:1.08;letter-spacing:-.04em;margin:0 0 14px}.quote-panel p{color:var(--muted)}
+    .deliverables{counter-reset:item}.deliverable{counter-increment:item;position:relative;padding:22px 22px 22px 72px}.deliverable:before{content:counter(item);position:absolute;left:22px;top:22px;width:34px;height:34px;border-radius:12px;background:var(--sand);color:#0b0f14;display:grid;place-items:center;font-weight:900}.deliverable h3{margin:0 0 6px}.deliverable p{margin:0;color:var(--muted)}
+    .footer{padding:70px 0 90px}.cta{padding:38px;display:flex;align-items:center;justify-content:space-between;gap:28px}.cta h2{font-size:44px;letter-spacing:-.05em;line-height:1;margin:0}.cta p{color:var(--muted);max-width:620px}
+    .muted{color:var(--muted)}
+    @media (prefers-reduced-motion:no-preference){.reveal{animation:rise .75s ease both}.reveal:nth-child(2){animation-delay:.08s}.reveal:nth-child(3){animation-delay:.16s}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+    @media (max-width:860px){.links{display:none}.hero-grid,.grid-3,.grid-2,.channels{grid-template-columns:1fr}.section-head{display:block}.metrics{grid-template-columns:1fr}.step{grid-template-columns:1fr}.cta{display:block}.portrait{min-height:360px}h1{font-size:48px}}
+  </style>
+</head>
+<body class="noise">
+  <nav class="nav">
+    <div class="wrap">
+      <div class="brand"><div class="mark">AT</div><span>Andrea Tanco · Marca Personal</span></div>
+      <div class="links"><a href="#posicionamiento">Posicionamiento</a><a href="#sistema">Sistema</a><a href="#roadmap">Roadmap</a><a href="#entregables">Entregables</a></div>
+      <a class="btn secondary" href="#roadmap">Ver plan</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow reveal"><span class="dot"></span> Estrategia editorial + presencia pública</div>
+      <h1 class="reveal">Convertir trayectoria técnica en una voz pública clara, útil y deseable.</h1>
+      <p class="lead reveal">Andrea ya tiene sustancia: migración, alianzas, política pública, sector privado, datos, cooperación internacional y ejecución en campo. La oportunidad no es “hacer redes”; es construir una plataforma intelectual que le dé visibilidad, confianza y demanda.</p>
+
+      <div class="hero-grid">
+        <div class="card brief reveal">
+          <h2>La tesis</h2>
+          <p>Andrea puede ocupar un territorio poco saturado: explicar movilidad humana, inclusión laboral y política migratoria con profundidad, humanidad y lenguaje accesible para audiencias ejecutivas, institucionales y ciudadanas.</p>
+          <div class="metrics">
+            <div class="metric"><b>70+</b><span>organizaciones civiles articuladas</span></div>
+            <div class="metric"><b>5,600+</b><span>personas registradas en portal de empleo</span></div>
+            <div class="metric"><b>$6.75M+</b><span>fondos movilizados o apoyados en carrera</span></div>
+          </div>
+        </div>
+        <div class="card portrait reveal">
+          <div class="tagrow"><span class="tag">Migración</span><span class="tag">Policy</span><span class="tag">Empleo</span><span class="tag">LatAm</span></div>
+          <div class="quote">“Una marca personal basada en evidencia, empatía y criterio público.”</div>
+          <p class="muted">No se vende como influencer. Se posiciona como referente: alguien que traduce problemas complejos en decisiones accionables.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="posicionamiento" class="section wrap">
+      <div class="section-head">
+        <h2>Posicionamiento</h2>
+        <p>El CV muestra una combinación rara: visión estratégica, experiencia institucional, relación con empresas, gobierno y sociedad civil, más capacidad de análisis y ejecución.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card pill-card"><small>Territorio</small><h3>Movilidad humana con salida práctica</h3><p>Hablar de migración no solo como crisis, sino como diseño de sistemas: empleo, regularización, integración, cooperación y desarrollo.</p></article>
+        <article class="card pill-card"><small>Ángulo</small><h3>Puente entre política y empresa</h3><p>Andrea puede explicar cómo el sector privado, las ONGs y gobiernos pueden trabajar juntos sin caer en discurso abstracto.</p></article>
+        <article class="card pill-card"><small>Promesa</small><h3>Ideas complejas, explicadas con claridad</h3><p>Contenido editorial que combine datos, historias, aprendizajes de campo y marcos de decisión.</p></article>
+      </div>
+    </section>
+
+    <section id="sistema" class="section wrap">
+      <div class="section-head">
+        <h2>Sistema de contenido</h2>
+        <p>Un ecosistema simple: un centro editorial fuerte y redes como distribución, no como ruido.</p>
+      </div>
+      <div class="channels">
+        <div class="card quote-panel">
+          <h3>Substack como casa editorial.</h3>
+          <p>El canal principal debe ser Substack: textos propios, ensayos, análisis y reflexiones. Ahí se construye autoridad, archivo y audiencia de alto valor.</p>
+          <p><strong>Formato base:</strong> 1 texto semanal o quincenal, con una idea central, caso, dato, aprendizaje y pregunta final.</p>
+        </div>
+        <div class="channel-list">
+          <div class="channel"><div class="icon">S</div><div><h4>Substack</h4><p>Blog/ensayo largo: tesis, análisis, reflexiones y archivo de pensamiento.</p></div></div>
+          <div class="channel"><div class="icon">IG</div><div><h4>Instagram</h4><p>Ideas visuales, carruseles y clips humanos: acceso fácil al pensamiento.</p></div></div>
+          <div class="channel"><div class="icon">YT</div><div><h4>YouTube</h4><p>Conversaciones, explicadores y piezas de autoridad evergreen.</p></div></div>
+          <div class="channel"><div class="icon">FB</div><div><h4>Facebook</h4><p>Distribución comunitaria y conversación con audiencias más amplias.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <h2>Pilares editoriales</h2>
+        <p>Cuatro líneas suficientes para sostener una marca personal sin dispersarla.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card pill-card"><small>01</small><h3>Trabajo, dignidad e integración</h3><p>Cómo conectar talento migrante/refugiado con empresas, empleabilidad y regularización.</p></article>
+        <article class="card pill-card"><small>02</small><h3>Política migratoria entendible</h3><p>Explicar decisiones públicas, pilotos, marcos institucionales y sus consecuencias reales.</p></article>
+        <article class="card pill-card"><small>03</small><h3>LatAm como laboratorio</h3><p>México, Centroamérica y la región como espacio de innovación social, retos y aprendizajes.</p></article>
+        <article class="card pill-card"><small>04</small><h3>Liderazgo de alianzas</h3><p>Cómo articular empresas, ONGs, agencias internacionales, filantropía y gobierno.</p></article>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section wrap">
+      <div class="section-head">
+        <h2>Roadmap por fases</h2>
+        <p>La estrategia debe crecer de autoridad escrita a presencia pública y, después, a conferencias y oportunidades profesionales.</p>
+      </div>
+      <div class="timeline">
+        <div class="card step"><div class="when">Fase 1 · Base</div><div><h3>Narrativa, identidad y calendario editorial</h3><p>Definir bio pública, manifiesto, pilares, tono, visual identity y 8–12 temas iniciales. Lanzar Substack como centro.</p></div></div>
+        <div class="card step"><div class="when">Fase 2 · Distribución</div><div><h3>Redes sociales con rol claro</h3><p>Convertir cada texto en carruseles, clips, posts cortos y preguntas de conversación para Instagram, Facebook y YouTube.</p></div></div>
+        <div class="card step"><div class="when">Fase 3 · Autoridad</div><div><h3>Formatos propios y colaboraciones</h3><p>Series temáticas, entrevistas con expertos, newsletters invitadas y participación en conversaciones de coyuntura.</p></div></div>
+        <div class="card step"><div class="when">Fase 4 · Conversión</div><div><h3>Conferencias, paneles y proyectos</h3><p>Usar la atención ganada para conseguir invitaciones, grabar piezas largas, abrir oportunidades de consultoría, advisory o vocería.</p></div></div>
+      </div>
+    </section>
+
+    <section id="entregables" class="section wrap">
+      <div class="section-head">
+        <h2>Entregables propuestos</h2>
+        <p>Lo necesario para pasar de idea a ejecución sin depender de inspiración semanal.</p>
+      </div>
+      <div class="grid-2 deliverables">
+        <div class="card deliverable"><h3>Brand narrative</h3><p>Bio corta/larga, declaración de enfoque, tono, temas prohibidos y límites de exposición.</p></div>
+        <div class="card deliverable"><h3>Editorial OS</h3><p>Matriz de pilares, calendario de 90 días, formatos y estructura para cada pieza.</p></div>
+        <div class="card deliverable"><h3>Substack launch kit</h3><p>Nombre, descripción, about page, primer post manifiesto y 6 borradores iniciales.</p></div>
+        <div class="card deliverable"><h3>Social repurposing kit</h3><p>Plantillas para carrusel, short-form video, captions y llamadas a conversación.</p></div>
+        <div class="card deliverable"><h3>Conference positioning</h3><p>Speaker one-pager, temas de charla y lista inicial de foros/organizaciones objetivo.</p></div>
+        <div class="card deliverable"><h3>Medición simple</h3><p>KPIs: crecimiento de suscriptores, replies, shares, invitaciones, leads y colaboraciones.</p></div>
+      </div>
+    </section>
+
+    <section class="footer wrap">
+      <div class="card cta">
+        <div>
+          <h2>Siguiente paso</h2>
+          <p>Validar con Andrea su nivel de exposición deseado, tono personal y temas sensibles. Después, convertir esto en plan de 90 días con piezas concretas.</p>
+        </div>
+        <a class="btn" href="#sistema">Empezar por Substack</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
